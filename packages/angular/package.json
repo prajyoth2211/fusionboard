@@ -1,6 +1,6 @@
 {
   "name": "@fusionboard/angular",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Angular bindings for FusionBoard",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -29,7 +29,7 @@
     "@angular/common": ">=16.0.0",
     "@angular/core": ">=16.0.0",
     "@angular/forms": ">=16.0.0",
-    "@fusionboard/core": ">=0.1.0",
+    "@fusionboard/core": ">=0.2.0",
     "rxjs": ">=7.0.0"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@fusionboard/highcharts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Highcharts adapter for FusionBoard",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -26,7 +26,7 @@
   },
   "sideEffects": false,
   "peerDependencies": {
-    "@fusionboard/core": ">=0.1.0",
+    "@fusionboard/core": ">=0.2.0",
     "highcharts": ">=10.0.0"
   },
   "devDependencies": {
