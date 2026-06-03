@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "dist",
+    "isolatedModules": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "paths": {
+      "@fusionboard/core": ["./packages/core/src/index.ts"],
+      "@fusionboard/ag-grid": ["./packages/ag-grid/src/index.ts"],
+      "@fusionboard/highcharts": ["./packages/highcharts/src/index.ts"],
+      "@fusionboard/chartjs": ["./packages/chartjs/src/index.ts"],
+      "@fusionboard/export": ["./packages/export/src/index.ts"],
+      "@fusionboard/react": ["./packages/react/src/index.ts"],
+      "@fusionboard/angular": ["./packages/angular/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "**/dist"]
+}

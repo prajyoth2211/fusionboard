@@ -1,0 +1,57 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fb-font-family, 'Inter', sans-serif);
+  background: var(--fb-color-background, #ffffff);
+  color: var(--fb-color-text, #111827);
+  transition: background 0.2s, color 0.2s;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--fb-color-border, #e5e7eb);
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.toolbar button, .toolbar select {
+  padding: 8px 16px;
+  cursor: pointer;
+  border: 1px solid var(--fb-color-border, #e5e7eb);
+  border-radius: 6px;
+  background: var(--fb-color-surface, #f8fafc);
+  color: var(--fb-color-text, #111827);
+  font-family: inherit;
+}
+
+.grid-section {
+  margin-bottom: 24px;
+  border: 1px solid var(--fb-color-border, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chart-section {
+  background: var(--fb-color-surface, #f8fafc);
+  border: 1px solid var(--fb-color-border, #e5e7eb);
+  border-radius: 8px;
+  padding: 16px;
+}

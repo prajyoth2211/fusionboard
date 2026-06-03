@@ -1,0 +1,34 @@
+[
+  {
+    "name": "@fusionboard/core",
+    "path": "packages/core/dist/index.js",
+    "limit": "5 kB"
+  },
+  {
+    "name": "@fusionboard/ag-grid",
+    "path": "packages/ag-grid/dist/index.js",
+    "limit": "3 kB"
+  },
+  {
+    "name": "@fusionboard/highcharts",
+    "path": "packages/highcharts/dist/index.js",
+    "limit": "3 kB"
+  },
+  {
+    "name": "@fusionboard/chartjs",
+    "path": "packages/chartjs/dist/index.js",
+    "limit": "3 kB"
+  },
+  {
+    "name": "@fusionboard/export (no html2canvas/jspdf)",
+    "path": "packages/export/dist/index.js",
+    "limit": "8 kB",
+    "ignore": ["html2canvas", "jspdf"]
+  },
+  {
+    "name": "@fusionboard/react",
+    "path": "packages/react/dist/index.js",
+    "limit": "10 kB",
+    "ignore": ["react"]
+  }
+]
