@@ -71,15 +71,16 @@ function escapeCsvField(field: string, delimiter: string): string {
  * @example
  * const csv = exportToCsv(data, { columns: ['name', 'age'], filename: 'users.csv' });
  */
-export function exportToCsv(
-  data: Record<string, unknown>[],
+export function exportToCsv<T extends object>(
+  data: T[],
   options: CsvExportOptions = {},
 ): string {
   const { delimiter = ',', includeHeaders = true, columns } = options;
 
   if (data.length === 0) return '';
 
-  const cols = columns ?? Object.keys(data[0]);
+  const firstRow = data[0] as Record<string, unknown>;
+  const cols = columns ?? Object.keys(firstRow);
   const rows: string[] = [];
 
   if (includeHeaders) {
@@ -87,8 +88,9 @@ export function exportToCsv(
   }
 
   for (const row of data) {
+    const record = row as Record<string, unknown>;
     const values = cols.map((col) => {
-      const val = row[col];
+      const val = record[col];
       return escapeCsvField(val === null || val === undefined ? '' : String(val), delimiter);
     });
     rows.push(values.join(delimiter));
@@ -114,15 +116,16 @@ export function exportToCsv(
  *   filename: 'big-report.csv',
  * });
  */
-export async function exportToCsvStreaming(
-  data: Record<string, unknown>[],
+export async function exportToCsvStreaming<T extends object>(
+  data: T[],
   options: StreamingCsvOptions = {},
 ): Promise<string> {
   const { delimiter = ',', includeHeaders = true, columns, chunkSize = 5000, onProgress } = options;
 
   if (data.length === 0) return '';
 
-  const cols = columns ?? Object.keys(data[0]);
+  const firstRow = data[0] as Record<string, unknown>;
+  const cols = columns ?? Object.keys(firstRow);
   const parts: string[] = [];
 
   if (includeHeaders) {
@@ -133,8 +136,9 @@ export async function exportToCsvStreaming(
   for (let i = 0; i < total; i += chunkSize) {
     const chunk = data.slice(i, i + chunkSize);
     for (const row of chunk) {
+      const record = row as Record<string, unknown>;
       const values = cols.map((col) => {
-        const val = row[col];
+        const val = record[col];
         return escapeCsvField(val === null || val === undefined ? '' : String(val), delimiter);
       });
       parts.push(values.join(delimiter));
@@ -253,8 +257,8 @@ export async function exportDashboardToPdf(config: PdfExportConfig): Promise<voi
  * @example
  * exportToXlsx(data, { sheetName: 'Sales', filename: 'report.xlsx' });
  */
-export function exportToXlsx(
-  data: Record<string, unknown>[],
+export function exportToXlsx<T extends object>(
+  data: T[],
   options: XlsxExportOptions = {},
 ): Blob {
   const { sheetName = 'Sheet1', columns, filename } = options;
@@ -265,11 +269,13 @@ export function exportToXlsx(
     return blob;
   }
 
-  const cols: XlsxColumn[] = columns ?? Object.keys(data[0]).map((k) => ({ field: k, header: k }));
+  const firstRow = data[0] as Record<string, unknown>;
+  const cols: XlsxColumn[] = columns ?? Object.keys(firstRow).map((k) => ({ field: k, header: k }));
   const headers = cols.map((c) => c.header ?? c.field);
   const rows = data.map((row) =>
     cols.map((c, colIdx) => {
-      const val = row[c.field];
+      const record = row as Record<string, unknown>;
+      const val = record[c.field];
       if (val === null || val === undefined) return '';
       if (cols[colIdx]?.type === 'date') {
         if (val instanceof Date) return val.toISOString().slice(0, 10);

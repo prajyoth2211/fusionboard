@@ -16,6 +16,7 @@
             "main": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.json",
+            "allowedCommonJsDependencies": ["html2canvas"],
             "assets": [],
             "styles": [
               "node_modules/ag-grid-community/styles/ag-grid.css",
@@ -36,5 +37,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

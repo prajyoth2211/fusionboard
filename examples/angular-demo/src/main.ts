@@ -8,6 +8,7 @@ import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
+  BarController,
   BarElement,
   Title,
   Tooltip,
@@ -28,7 +29,7 @@ import { captureAgGridState, applyAgGridState } from '@fusionboard/ag-grid';
 import { getChartJsColorPalette } from '@fusionboard/chartjs';
 import { exportToCsv, exportToJson } from '@fusionboard/export';
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+ChartJS.register(CategoryScale, LinearScale, BarController, BarElement, Title, Tooltip, Legend);
 
 interface SalesRow {
   id: string;
