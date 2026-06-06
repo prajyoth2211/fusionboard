@@ -92,10 +92,16 @@ describe('ViewManager Middleware', () => {
   it('should chain multiple middleware in order', async () => {
     const order: string[] = [];
     const mw1: ViewManagerMiddleware = {
-      beforeSave: (view) => { order.push('mw1'); return view; },
+      beforeSave: (view) => {
+        order.push('mw1');
+        return view;
+      },
     };
     const mw2: ViewManagerMiddleware = {
-      beforeSave: (view) => { order.push('mw2'); return view; },
+      beforeSave: (view) => {
+        order.push('mw2');
+        return view;
+      },
     };
     const manager = new ViewManager({ storage, middleware: [mw1, mw2] });
 
@@ -133,9 +139,7 @@ describe('ViewManager Concurrency', () => {
 
     // Fire 10 concurrent saves
     await Promise.all(
-      Array.from({ length: 10 }, (_, i) =>
-        manager.saveView(createView(`v${i}`, `View ${i}`)),
-      ),
+      Array.from({ length: 10 }, (_, i) => manager.saveView(createView(`v${i}`, `View ${i}`))),
     );
 
     const views = await manager.getAllViews();
@@ -160,9 +164,7 @@ describe('ViewManager Concurrency', () => {
 describe('ViewManager Schema Migration', () => {
   it('should migrate views from older schema versions', async () => {
     const storage = new MemoryStorageAdapter();
-    const migrations = new Map([
-      [2, (view: SavedView) => ({ ...view, tags: ['migrated'] })],
-    ]);
+    const migrations = new Map([[2, (view: SavedView) => ({ ...view, tags: ['migrated'] })]]);
     const manager = new ViewManager({ storage, migrations });
 
     // Store a v1 view directly

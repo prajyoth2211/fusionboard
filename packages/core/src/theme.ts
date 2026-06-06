@@ -38,7 +38,9 @@ export const defaultDarkTheme: ThemeConfig = {
   },
 };
 
-export function createTheme(overrides: Partial<ThemeConfig> & { mode: 'light' | 'dark' }): ThemeConfig {
+export function createTheme(
+  overrides: Partial<ThemeConfig> & { mode: 'light' | 'dark' },
+): ThemeConfig {
   const base = overrides.mode === 'dark' ? defaultDarkTheme : defaultLightTheme;
   return {
     ...base,

@@ -13,13 +13,17 @@ import {
 import { BehaviorSubject, Observable } from 'rxjs';
 
 /** Injection token for providing a custom StorageAdapter. */
-export const FUSIONBOARD_STORAGE = new InjectionToken<StorageAdapter>('FusionBoard Storage Adapter');
+export const FUSIONBOARD_STORAGE = new InjectionToken<StorageAdapter>(
+  'FusionBoard Storage Adapter',
+);
 
 /** Injection token for providing initial theme config. */
 export const FUSIONBOARD_THEME = new InjectionToken<ThemeConfig>('FusionBoard Theme Config');
 
 /** Injection token for middleware array. */
-export const FUSIONBOARD_MIDDLEWARE = new InjectionToken<ViewManagerMiddleware[]>('FusionBoard Middleware');
+export const FUSIONBOARD_MIDDLEWARE = new InjectionToken<ViewManagerMiddleware[]>(
+  'FusionBoard Middleware',
+);
 
 /**
  * Angular service providing access to FusionBoard's core functionality.
@@ -117,8 +121,20 @@ export class FusionBoardService implements OnDestroy {
       ...current,
       mode: isDark ? 'light' : 'dark',
       colors: isDark
-        ? { primary: '#2563eb', background: '#ffffff', surface: '#f8fafc', text: '#111827', border: '#e5e7eb' }
-        : { primary: '#3b82f6', background: '#0f172a', surface: '#1e293b', text: '#f1f5f9', border: '#334155' },
+        ? {
+            primary: '#2563eb',
+            background: '#ffffff',
+            surface: '#f8fafc',
+            text: '#111827',
+            border: '#e5e7eb',
+          }
+        : {
+            primary: '#3b82f6',
+            background: '#0f172a',
+            surface: '#1e293b',
+            text: '#f1f5f9',
+            border: '#334155',
+          },
     });
   }
 

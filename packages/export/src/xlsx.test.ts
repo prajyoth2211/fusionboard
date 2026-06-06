@@ -1,10 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import {
-  exportToCsvStreaming,
-  exportToXlsx,
-  exportToPng,
-  exportDashboardToPdf,
-} from './index';
+import { exportToCsvStreaming, exportToXlsx, exportToPng, exportDashboardToPdf } from './index';
 
 vi.mock('html2canvas', () => ({
   default: vi.fn(async () => ({
@@ -64,8 +59,7 @@ describe('exportToCsvStreaming', () => {
 
     expect(onProgress).toHaveBeenCalled();
 
-    const lastCall =
-      onProgress.mock.calls[onProgress.mock.calls.length - 1][0];
+    const lastCall = onProgress.mock.calls[onProgress.mock.calls.length - 1][0];
 
     expect(lastCall).toBe(1);
   });
@@ -107,9 +101,7 @@ describe('exportToXlsx', () => {
 
     expect(blob).toBeInstanceOf(Blob);
 
-    expect(blob.type).toBe(
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-    );
+    expect(blob.type).toBe('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 
     expect(blob.size).toBeGreaterThan(0);
   });
@@ -204,7 +196,7 @@ describe('exportDashboardToPdf', () => {
     await expect(
       exportDashboardToPdf({
         elements: [el],
-      })
+      }),
     ).resolves.not.toThrow();
   });
 });

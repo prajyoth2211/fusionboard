@@ -1,5 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
-import { captureAgGridState, applyAgGridState, createAgGridFusionAdapter, createAgGridThemeOverrides } from './index';
+import {
+  captureAgGridState,
+  applyAgGridState,
+  createAgGridFusionAdapter,
+  createAgGridThemeOverrides,
+} from './index';
 import type { GridState } from '@fusionboard/core';
 
 function createMockGridApi() {
@@ -16,7 +21,10 @@ function createMockGridApi() {
     applyColumnState: vi.fn(() => true),
     getFilterModel: vi.fn(() => filterModel),
     setFilterModel: vi.fn(),
-    getSelectedRows: vi.fn(() => [{ id: 'row1', name: 'John' }, { id: 'row3', name: 'Jane' }]),
+    getSelectedRows: vi.fn(() => [
+      { id: 'row1', name: 'John' },
+      { id: 'row3', name: 'Jane' },
+    ]),
     getSelectedNodes: vi.fn(() => selectedNodes),
     forEachNode: vi.fn((cb: (node: { id: string; setSelected: (s: boolean) => void }) => void) => {
       ['row1', 'row2', 'row3'].forEach((id) => cb({ id, setSelected: vi.fn() }));
@@ -158,7 +166,13 @@ describe('createAgGridThemeOverrides', () => {
   it('should generate AG Grid CSS variables from theme', () => {
     const theme = {
       mode: 'light' as const,
-      colors: { primary: '#2563eb', background: '#fff', surface: '#f8fafc', text: '#111', border: '#e5e7eb' },
+      colors: {
+        primary: '#2563eb',
+        background: '#fff',
+        surface: '#f8fafc',
+        text: '#111',
+        border: '#e5e7eb',
+      },
       typography: { fontFamily: 'Inter' },
       spacing: { sm: 8, md: 16, lg: 24 },
     };

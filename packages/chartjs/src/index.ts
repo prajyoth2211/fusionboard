@@ -23,7 +23,12 @@ export interface ChartJsDefaults {
   borderColor?: string;
   plugins: {
     legend?: { labels?: { color?: string } };
-    tooltip?: { backgroundColor?: string; titleColor?: string; bodyColor?: string; borderColor?: string };
+    tooltip?: {
+      backgroundColor?: string;
+      titleColor?: string;
+      bodyColor?: string;
+      borderColor?: string;
+    };
   };
   scale?: {
     grid?: { color?: string };
@@ -105,10 +110,7 @@ export function exportChartJsImage(chart: ChartJsInstance, type = 'image/png'): 
   return chart.toBase64Image(type);
 }
 
-export function applyChartJsTheme(
-  defaults: ChartJsDefaults,
-  theme: ThemeConfig,
-): void {
+export function applyChartJsTheme(defaults: ChartJsDefaults, theme: ThemeConfig): void {
   const themeConfig = createChartJsTheme(theme);
   if (themeConfig.font) {
     Object.assign(defaults.font, themeConfig.font);

@@ -9,7 +9,13 @@ import type { ThemeConfig } from '@fusionboard/core';
 
 const testTheme: ThemeConfig = {
   mode: 'light',
-  colors: { primary: '#2563eb', background: '#fff', surface: '#f8fafc', text: '#111', border: '#e5e7eb' },
+  colors: {
+    primary: '#2563eb',
+    background: '#fff',
+    surface: '#f8fafc',
+    text: '#111',
+    border: '#e5e7eb',
+  },
   typography: { fontFamily: 'Inter' },
   spacing: { sm: 8, md: 16, lg: 24 },
 };

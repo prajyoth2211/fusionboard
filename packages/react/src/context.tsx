@@ -46,16 +46,9 @@ export function FusionBoardProvider({
     };
   }, [storage]);
 
-  const contextValue = useMemo(
-    () => ({ ...value, theme }),
-    [value, theme],
-  );
+  const contextValue = useMemo(() => ({ ...value, theme }), [value, theme]);
 
-  return (
-    <FusionBoardContext.Provider value={contextValue}>
-      {children}
-    </FusionBoardContext.Provider>
-  );
+  return <FusionBoardContext.Provider value={contextValue}>{children}</FusionBoardContext.Provider>;
 }
 
 export function useFusionBoardContext(): FusionBoardContextValue {

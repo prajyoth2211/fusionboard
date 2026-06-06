@@ -1,7 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useState, type ReactNode } from 'react';
-import { MemoryStorageAdapter, defaultLightTheme, type ThemeConfig, type SavedView, type DashboardState } from '@fusionboard/core';
+import {
+  MemoryStorageAdapter,
+  defaultLightTheme,
+  type ThemeConfig,
+  type SavedView,
+  type DashboardState,
+} from '@fusionboard/core';
 import { FusionBoardProvider } from './context';
 import { useSavedViews, useTheme, useGridChartSync } from './hooks';
 

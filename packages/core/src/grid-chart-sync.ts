@@ -61,7 +61,9 @@ export class GridChartSync {
   }
 
   /** Subscribe to chart click events (for bidirectional sync). */
-  onChartClick(handler: (info: { dataIndex: number; datasetIndex: number; value: unknown }) => void): () => void {
+  onChartClick(
+    handler: (info: { dataIndex: number; datasetIndex: number; value: unknown }) => void,
+  ): () => void {
     return this.eventBus.on('chart:clicked', handler);
   }
 

@@ -115,9 +115,7 @@ describe('ViewManager', () => {
   });
 
   it('should throw on non-array import', async () => {
-    await expect(manager.importViewState('{"key": "value"}')).rejects.toThrow(
-      'Invalid view state',
-    );
+    await expect(manager.importViewState('{"key": "value"}')).rejects.toThrow('Invalid view state');
   });
 
   it('should throw on entry missing id', async () => {

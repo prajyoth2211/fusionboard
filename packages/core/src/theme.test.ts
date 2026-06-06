@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { createTheme, themeToCSSSVariables, themeToPrimeNGVariables, defaultLightTheme, defaultDarkTheme } from './theme';
+import {
+  createTheme,
+  themeToCSSSVariables,
+  themeToPrimeNGVariables,
+  defaultLightTheme,
+  defaultDarkTheme,
+} from './theme';
 
 describe('Theme', () => {
   it('should create a light theme with defaults', () => {

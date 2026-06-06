@@ -48,7 +48,10 @@ export class ViewManager {
 
   private enqueue<T>(fn: () => Promise<T>): Promise<T> {
     const result = this.queue.then(fn);
-    this.queue = result.then(() => {}, () => {});
+    this.queue = result.then(
+      () => {},
+      () => {},
+    );
     return result;
   }
 
@@ -105,7 +108,10 @@ export class ViewManager {
    * Save or update a view by name (upsert). If a view with the same name exists,
    * it is updated in-place. Otherwise a new view is created.
    */
-  async upsertViewByName(name: string, dashboardState: SavedView['dashboardState']): Promise<SavedView> {
+  async upsertViewByName(
+    name: string,
+    dashboardState: SavedView['dashboardState'],
+  ): Promise<SavedView> {
     return this.enqueue(async () => {
       const views = await this.getAllViews();
       const existing = views.find((v) => v.name === name);

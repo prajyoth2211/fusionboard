@@ -115,10 +115,7 @@ export function exportHighchartsImage(chart: HighchartsInstance): string | null 
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
 }
 
-export function applyHighchartsTheme(
-  highcharts: HighchartsStatic,
-  theme: ThemeConfig,
-): void {
+export function applyHighchartsTheme(highcharts: HighchartsStatic, theme: ThemeConfig): void {
   const hcTheme = createHighchartsTheme(theme);
   highcharts.setOptions(hcTheme);
 }

@@ -1,8 +1,5 @@
 import type { GridState, ThemeConfig } from '@fusionboard/core';
-import type {
-  GridApi,
-  ColumnState,
-} from 'ag-grid-community';
+import type { GridApi, ColumnState } from 'ag-grid-community';
 
 /** Configuration for the AG Grid FusionBoard adapter. */
 export interface AgGridFusionAdapterConfig {
@@ -42,14 +39,15 @@ export function captureAgGridState(gridApi: GridApi): GridState {
   const filterModel = gridApi.getFilterModel() ?? {};
 
   const sortModel = columnState
-    .filter((col): col is typeof col & { sort: 'asc' | 'desc' } => col.sort !== null && col.sort !== undefined)
+    .filter(
+      (col): col is typeof col & { sort: 'asc' | 'desc' } =>
+        col.sort !== null && col.sort !== undefined,
+    )
     .sort((a, b) => (a.sortIndex ?? 0) - (b.sortIndex ?? 0))
     .map((col) => ({ colId: col.colId, sort: col.sort }));
 
   const selectedNodes = gridApi.getSelectedNodes?.() ?? [];
-  const selectedRowIds = selectedNodes
-    .map((node) => node.id ?? '')
-    .filter(Boolean);
+  const selectedRowIds = selectedNodes.map((node) => node.id ?? '').filter(Boolean);
 
   let paginationPage: number | undefined;
   let paginationPageSize: number | undefined;

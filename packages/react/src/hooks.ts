@@ -163,9 +163,10 @@ export function useGridChartSync<T = unknown>(
   onSelectionChange: (rows: T[]) => void,
   optionsOrDebounceMs: GridChartSyncOptions | number = {},
 ) {
-  const opts = typeof optionsOrDebounceMs === 'number'
-    ? { debounceMs: optionsOrDebounceMs }
-    : optionsOrDebounceMs;
+  const opts =
+    typeof optionsOrDebounceMs === 'number'
+      ? { debounceMs: optionsOrDebounceMs }
+      : optionsOrDebounceMs;
   const { debounceMs = 150, selfNotify = false } = opts;
 
   const { eventBus } = useFusionBoardContext();

@@ -71,10 +71,7 @@ function escapeCsvField(field: string, delimiter: string): string {
  * @example
  * const csv = exportToCsv(data, { columns: ['name', 'age'], filename: 'users.csv' });
  */
-export function exportToCsv<T extends object>(
-  data: T[],
-  options: CsvExportOptions = {},
-): string {
+export function exportToCsv<T extends object>(data: T[], options: CsvExportOptions = {}): string {
   const { delimiter = ',', includeHeaders = true, columns } = options;
 
   if (data.length === 0) return '';
@@ -257,14 +254,13 @@ export async function exportDashboardToPdf(config: PdfExportConfig): Promise<voi
  * @example
  * exportToXlsx(data, { sheetName: 'Sales', filename: 'report.xlsx' });
  */
-export function exportToXlsx<T extends object>(
-  data: T[],
-  options: XlsxExportOptions = {},
-): Blob {
+export function exportToXlsx<T extends object>(data: T[], options: XlsxExportOptions = {}): Blob {
   const { sheetName = 'Sheet1', columns, filename } = options;
 
   if (data.length === 0) {
-    const blob = new Blob([], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const blob = new Blob([], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
     if (filename) downloadBlobRaw(blob, filename);
     return blob;
   }
@@ -394,17 +390,17 @@ function createZipBlob(files: Array<{ path: string; content: string }>): Blob {
     // Local file header
     const localHeader = new Uint8Array(30 + nameBytes.length);
     const view = new DataView(localHeader.buffer);
-    view.setUint32(0, 0x04034b50, true);  // signature
-    view.setUint16(4, 20, true);           // version needed
-    view.setUint16(6, 0, true);            // flags
-    view.setUint16(8, 0, true);            // compression (store)
-    view.setUint16(10, 0, true);           // mod time
-    view.setUint16(12, 0, true);           // mod date
+    view.setUint32(0, 0x04034b50, true); // signature
+    view.setUint16(4, 20, true); // version needed
+    view.setUint16(6, 0, true); // flags
+    view.setUint16(8, 0, true); // compression (store)
+    view.setUint16(10, 0, true); // mod time
+    view.setUint16(12, 0, true); // mod date
     view.setUint32(14, crc32(contentBytes), true);
     view.setUint32(18, contentBytes.length, true); // compressed
     view.setUint32(22, contentBytes.length, true); // uncompressed
     view.setUint16(26, nameBytes.length, true);
-    view.setUint16(28, 0, true);           // extra field length
+    view.setUint16(28, 0, true); // extra field length
     localHeader.set(nameBytes, 30);
 
     fileEntries.push(localHeader);
@@ -413,23 +409,23 @@ function createZipBlob(files: Array<{ path: string; content: string }>): Blob {
     // Central directory entry
     const cdEntry = new Uint8Array(46 + nameBytes.length);
     const cdView = new DataView(cdEntry.buffer);
-    cdView.setUint32(0, 0x02014b50, true);  // signature
-    cdView.setUint16(4, 20, true);           // version made by
-    cdView.setUint16(6, 20, true);           // version needed
-    cdView.setUint16(8, 0, true);            // flags
-    cdView.setUint16(10, 0, true);           // compression
-    cdView.setUint16(12, 0, true);           // mod time
-    cdView.setUint16(14, 0, true);           // mod date
+    cdView.setUint32(0, 0x02014b50, true); // signature
+    cdView.setUint16(4, 20, true); // version made by
+    cdView.setUint16(6, 20, true); // version needed
+    cdView.setUint16(8, 0, true); // flags
+    cdView.setUint16(10, 0, true); // compression
+    cdView.setUint16(12, 0, true); // mod time
+    cdView.setUint16(14, 0, true); // mod date
     cdView.setUint32(16, crc32(contentBytes), true);
     cdView.setUint32(20, contentBytes.length, true);
     cdView.setUint32(24, contentBytes.length, true);
     cdView.setUint16(28, nameBytes.length, true);
-    cdView.setUint16(30, 0, true);           // extra field length
-    cdView.setUint16(32, 0, true);           // comment length
-    cdView.setUint16(34, 0, true);           // disk number
-    cdView.setUint16(36, 0, true);           // internal attrs
-    cdView.setUint32(38, 0, true);           // external attrs
-    cdView.setUint32(42, offset, true);      // offset of local header
+    cdView.setUint16(30, 0, true); // extra field length
+    cdView.setUint16(32, 0, true); // comment length
+    cdView.setUint16(34, 0, true); // disk number
+    cdView.setUint16(36, 0, true); // internal attrs
+    cdView.setUint32(38, 0, true); // external attrs
+    cdView.setUint32(42, offset, true); // offset of local header
     cdEntry.set(nameBytes, 46);
 
     centralDirectory.push(cdEntry);
@@ -448,21 +444,20 @@ function createZipBlob(files: Array<{ path: string; content: string }>): Blob {
   eocdView.setUint32(16, offset, true);
   eocdView.setUint16(20, 0, true);
 
-  return new Blob(
-    [...fileEntries, ...centralDirectory, eocd],
-    { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
-  );
+  return new Blob([...fileEntries, ...centralDirectory, eocd], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  });
 }
 
 function crc32(data: Uint8Array): number {
-  let crc = 0xFFFFFFFF;
+  let crc = 0xffffffff;
   for (let i = 0; i < data.length; i++) {
     crc ^= data[i];
     for (let j = 0; j < 8; j++) {
-      crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
     }
   }
-  return (crc ^ 0xFFFFFFFF) >>> 0;
+  return (crc ^ 0xffffffff) >>> 0;
 }
 
 function escapeXml(str: string): string {

@@ -23,7 +23,13 @@ export {
 export { EventBus } from './event-bus';
 export { ViewManager } from './view-manager';
 export type { ViewManagerOptions } from './view-manager';
-export { defaultLightTheme, defaultDarkTheme, createTheme, themeToCSSSVariables, themeToPrimeNGVariables } from './theme';
+export {
+  defaultLightTheme,
+  defaultDarkTheme,
+  createTheme,
+  themeToCSSSVariables,
+  themeToPrimeNGVariables,
+} from './theme';
 export { getSystemThemeMode, getSystemTheme, onSystemThemeChange } from './system-theme';
 export { GridChartSync } from './grid-chart-sync';
 export type { GridChartSyncOptions } from './grid-chart-sync';

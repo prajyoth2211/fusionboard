@@ -1,4 +1,12 @@
-import { useState, useRef, useEffect, useCallback, type CSSProperties, type ReactNode, type KeyboardEvent } from 'react';
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  type CSSProperties,
+  type ReactNode,
+  type KeyboardEvent,
+} from 'react';
 import type { SavedView, DashboardState } from '@fusionboard/core';
 import { useSavedViews } from './hooks';
 
@@ -21,9 +29,18 @@ export interface SavedViewsDropdownProps {
   /** CSS class for the wrapper element. */
   className?: string;
   /** Custom trigger button renderer. Receives open state and toggle function. */
-  renderTrigger?: (props: { isOpen: boolean; toggle: () => void; activeViewName: string | null }) => ReactNode;
+  renderTrigger?: (props: {
+    isOpen: boolean;
+    toggle: () => void;
+    activeViewName: string | null;
+  }) => ReactNode;
   /** Custom item renderer for each view in the list. */
-  renderItem?: (props: { view: SavedView; isActive: boolean; onApply: () => void; onDelete: () => void }) => ReactNode;
+  renderItem?: (props: {
+    view: SavedView;
+    isActive: boolean;
+    onApply: () => void;
+    onDelete: () => void;
+  }) => ReactNode;
   /** Placeholder text when no view is active. Default: 'Saved Views' */
   placeholder?: string;
   /** Override all UI labels for i18n. */
@@ -64,7 +81,9 @@ export function SavedViewsDropdown({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const activeViewName = activeViewId ? views.find((v) => v.id === activeViewId)?.name ?? null : null;
+  const activeViewName = activeViewId
+    ? (views.find((v) => v.id === activeViewId)?.name ?? null)
+    : null;
 
   // Close on outside click
   useEffect(() => {
@@ -246,14 +265,12 @@ export function SavedViewsDropdown({
                       : view.id === activeViewId
                         ? 'var(--fb-color-primary, #2563eb)15'
                         : 'transparent',
-                  outline: index === focusedIndex ? '2px solid var(--fb-color-primary, #2563eb)' : 'none',
+                  outline:
+                    index === focusedIndex ? '2px solid var(--fb-color-primary, #2563eb)' : 'none',
                   outlineOffset: '-2px',
                 }}
               >
-                <span
-                  onClick={() => handleApply(view.id)}
-                  style={{ flex: 1, cursor: 'pointer' }}
-                >
+                <span onClick={() => handleApply(view.id)} style={{ flex: 1, cursor: 'pointer' }}>
                   {view.name}
                 </span>
                 <button
