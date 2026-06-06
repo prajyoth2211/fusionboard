@@ -1,5 +1,11 @@
 # @fusionboard/export
 
+## 0.2.1
+
+### Patch Changes
+
+- 4b1506d: Fix Angular package build/runtime issues and improve export type compatibility.
+
 ## 0.2.0
 
 ### Minor Changes

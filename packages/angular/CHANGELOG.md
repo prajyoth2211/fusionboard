@@ -1,5 +1,11 @@
 # @fusionboard/angular
 
+## 1.0.1
+
+### Patch Changes
+
+- 4b1506d: Fix Angular package build/runtime issues and improve export type compatibility.
+
 ## 1.0.0
 
 ### Minor Changes
