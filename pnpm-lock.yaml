@@ -196,6 +196,9 @@ importers:
       '@angular/common':
         specifier: ^17.0.0
         version: 17.3.12(@angular/core@17.3.12(rxjs@7.8.2)(zone.js@0.14.10))(rxjs@7.8.2)
+      '@angular/compiler-cli':
+        specifier: ^17.3.0
+        version: 17.3.12(@angular/compiler@17.3.12(@angular/core@17.3.12(rxjs@7.8.2)(zone.js@0.14.10)))(typescript@5.4.5)
       '@angular/core':
         specifier: ^17.0.0
         version: 17.3.12(rxjs@7.8.2)(zone.js@0.14.10)
@@ -205,9 +208,6 @@ importers:
       '@fusionboard/core':
         specifier: workspace:*
         version: link:../core
-      '@swc/core':
-        specifier: ^1.15.40
-        version: 1.15.40
       rxjs:
         specifier: ^7.8.0
         version: 7.8.2
@@ -5513,7 +5513,7 @@ snapshots:
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.1703.17(chokidar@3.6.0)
-      '@angular-devkit/build-webpack': 0.1703.17(chokidar@3.6.0)(webpack-dev-server@4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)))(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
+      '@angular-devkit/build-webpack': 0.1703.17(chokidar@3.6.0)(webpack-dev-server@4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)))(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
       '@angular-devkit/core': 17.3.17(chokidar@3.6.0)
       '@angular/compiler-cli': 17.3.12(@angular/compiler@17.3.12(@angular/core@17.3.12(rxjs@7.8.2)(zone.js@0.14.10)))(typescript@5.4.5)
       '@babel/core': 7.26.10
@@ -5570,9 +5570,9 @@ snapshots:
       typescript: 5.4.5
       vite: 5.4.21(@types/node@25.9.1)(less@4.2.0)(sass@1.71.1)(terser@5.29.1)
       watchpack: 2.4.0
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
       webpack-dev-middleware: 6.1.2(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
-      webpack-dev-server: 4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35))
+      webpack-dev-server: 4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
       webpack-merge: 5.10.0
       webpack-subresource-integrity: 5.1.0(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
     optionalDependencies:
@@ -5603,12 +5603,12 @@ snapshots:
       - utf-8-validate
       - webpack-cli
 
-  '@angular-devkit/build-webpack@0.1703.17(chokidar@3.6.0)(webpack-dev-server@4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)))(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))':
+  '@angular-devkit/build-webpack@0.1703.17(chokidar@3.6.0)(webpack-dev-server@4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)))(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))':
     dependencies:
       '@angular-devkit/architect': 0.1703.17(chokidar@3.6.0)
       rxjs: 7.8.1
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
-      webpack-dev-server: 4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35))
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
+      webpack-dev-server: 4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
     transitivePeerDependencies:
       - chokidar
 
@@ -7021,7 +7021,7 @@ snapshots:
     dependencies:
       '@angular/compiler-cli': 17.3.12(@angular/compiler@17.3.12(@angular/core@17.3.12(rxjs@7.8.2)(zone.js@0.14.10)))(typescript@5.4.5)
       typescript: 5.4.5
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -7290,12 +7290,15 @@ snapshots:
       '@swc/core-win32-arm64-msvc': 1.15.40
       '@swc/core-win32-ia32-msvc': 1.15.40
       '@swc/core-win32-x64-msvc': 1.15.40
+    optional: true
 
-  '@swc/counter@0.1.3': {}
+  '@swc/counter@0.1.3':
+    optional: true
 
   '@swc/types@0.1.26':
     dependencies:
       '@swc/counter': 0.1.3
+    optional: true
 
   '@testing-library/dom@10.4.1':
     dependencies:
@@ -7841,7 +7844,7 @@ snapshots:
       '@babel/core': 7.26.10
       find-cache-dir: 4.0.0
       schema-utils: 4.3.3
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   babel-plugin-istanbul@6.1.1:
     dependencies:
@@ -8157,7 +8160,7 @@ snapshots:
       normalize-path: 3.0.0
       schema-utils: 4.3.3
       serialize-javascript: 6.0.2
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   core-js-compat@3.49.0:
     dependencies:
@@ -8208,7 +8211,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       semver: 7.8.1
     optionalDependencies:
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   css-select@5.2.2:
     dependencies:
@@ -9316,7 +9319,7 @@ snapshots:
     dependencies:
       klona: 2.0.6
       less: 4.2.0
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   less@4.2.0:
     dependencies:
@@ -9341,7 +9344,7 @@ snapshots:
     dependencies:
       webpack-sources: 3.5.0
     optionalDependencies:
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   lilconfig@3.1.3: {}
 
@@ -9481,7 +9484,7 @@ snapshots:
     dependencies:
       schema-utils: 4.3.3
       tapable: 2.3.3
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   minimalistic-assert@1.0.1: {}
 
@@ -9915,7 +9918,7 @@ snapshots:
       postcss: 8.4.35
       semver: 7.8.1
     optionalDependencies:
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
     transitivePeerDependencies:
       - typescript
 
@@ -10244,7 +10247,7 @@ snapshots:
       neo-async: 2.6.2
     optionalDependencies:
       sass: 1.71.1
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   sass@1.71.1:
     dependencies:
@@ -10444,7 +10447,7 @@ snapshots:
     dependencies:
       iconv-lite: 0.6.3
       source-map-js: 1.2.1
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   source-map-support@0.5.21:
     dependencies:
@@ -10598,16 +10601,16 @@ snapshots:
 
   term-size@2.2.1: {}
 
-  terser-webpack-plugin@5.6.1(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)):
+  terser-webpack-plugin@5.6.1(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.3.3
       terser: 5.48.0
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
     optionalDependencies:
       '@swc/core': 1.15.40
-      esbuild: 0.20.1
+      esbuild: 0.27.7
       postcss: 8.4.35
 
   terser@5.29.1:
@@ -10912,14 +10915,14 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webpack-dev-middleware@5.3.4(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)):
+  webpack-dev-middleware@5.3.4(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)):
     dependencies:
       colorette: 2.0.20
       memfs: 3.5.3
       mime-types: 2.1.35
       range-parser: 1.2.1
       schema-utils: 4.3.3
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
   webpack-dev-middleware@6.1.2(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)):
     dependencies:
@@ -10929,9 +10932,9 @@ snapshots:
       range-parser: 1.2.1
       schema-utils: 4.3.3
     optionalDependencies:
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
-  webpack-dev-server@4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)):
+  webpack-dev-server@4.15.1(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)):
     dependencies:
       '@types/bonjour': 3.5.13
       '@types/connect-history-api-fallback': 1.5.4
@@ -10961,10 +10964,10 @@ snapshots:
       serve-index: 1.9.2
       sockjs: 0.3.24
       spdy: 4.0.2
-      webpack-dev-middleware: 5.3.4(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35))
+      webpack-dev-middleware: 5.3.4(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
       ws: 8.21.0
     optionalDependencies:
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -10982,9 +10985,9 @@ snapshots:
   webpack-subresource-integrity@5.1.0(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)):
     dependencies:
       typed-assert: 1.0.9
-      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)
+      webpack: 5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)
 
-  webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35):
+  webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35):
     dependencies:
       '@types/estree': 1.0.9
       '@webassemblyjs/ast': 1.14.1
@@ -11006,7 +11009,7 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 3.3.0
       tapable: 2.3.3
-      terser-webpack-plugin: 5.6.1(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35)(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35))
+      terser-webpack-plugin: 5.6.1(@swc/core@1.15.40)(esbuild@0.27.7)(postcss@8.4.35)(webpack@5.94.0(@swc/core@1.15.40)(esbuild@0.20.1)(postcss@8.4.35))
       watchpack: 2.5.1
       webpack-sources: 3.5.0
     transitivePeerDependencies:
